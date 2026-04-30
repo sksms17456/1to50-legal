@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Privacy Policy — 1TO50</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    max-width: 750px; margin: 2rem auto; padding: 0 1.25rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+                 "Helvetica Neue", "Segoe UI", "Noto Sans KR", sans-serif;
+    line-height: 1.7; color: #222; background: #fff; word-break: keep-all;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e6e6e6; background: #15181c; }
+    a { color: #6cb6ff; }
+    code, pre { background: #1f2329; }
+    hr { border-color: #2c313a; }
+    th, td { border-color: #2c313a; }
+  }
+  h1, h2, h3, h4 { line-height: 1.3; margin-top: 2em; }
+  h1 { font-size: 1.7rem; border-bottom: 1px solid #ddd; padding-bottom: .3em; }
+  h2 { font-size: 1.3rem; }
+  h3 { font-size: 1.1rem; }
+  a { color: #0366d6; text-decoration: underline; }
+  table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+  th, td { border: 1px solid #ccc; padding: .5em .75em; vertical-align: top; }
+  th { background: rgba(127,127,127,.08); font-weight: 600; text-align: left; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .92em;
+         background: rgba(127,127,127,.1); padding: .1em .35em; border-radius: 3px; }
+  pre { background: rgba(127,127,127,.1); padding: 1em; overflow-x: auto;
+        border-radius: 4px; }
+  pre code { background: transparent; padding: 0; }
+  hr { border: 0; border-top: 1px solid #ddd; margin: 2em 0; }
+  ul, ol { padding-left: 1.5em; }
+  li { margin: .25em 0; }
+  blockquote { border-left: 4px solid #ddd; margin: 1em 0; padding: .25em 1em;
+               color: #555; }
+  footer { margin-top: 4em; padding-top: 1em; border-top: 1px solid #ddd;
+           font-size: .85em; color: #888; text-align: center; }
+  nav.top { font-size: .9rem; margin-bottom: 2em; }
+</style>
+</head>
+<body>
+<nav class="top">
+  <a href="index.html">← Home</a>
+  &nbsp;|&nbsp;
+  <a href="privacy.html">Privacy Policy</a>
+  &nbsp;|&nbsp;
+  <a href="tos.html">Terms of Service</a>
+</nav>
+<h1 id="개인정보-처리방침--1-to-50">개인정보 처리방침 — 1 to 50</h1>
+<p><strong>시행일</strong>: 2026-04-24 <strong>앱</strong>: 1 to 50
+(Flutter 기반, Android / iOS) <strong>운영자 연락처</strong>: <a
+href="mailto:sksms17456@naver.com">sksms17456@naver.com</a></p>
+<p>본 방침은 "1 to 50" 앱 (이하 "본 앱") 의 개인정보 수집·이용·제3자
+제공 현황을 한국어와 영어로 병기합니다. 의미가 상이할 경우 한국어를
+우선합니다.</p>
+<h2 id="1-개요">1. 개요</h2>
+<p>본 앱은 싱글 플레이어 숫자 게임이며, <strong>월간 시즌 리더보드 /
+명예의 전당 / 시즌 뱃지</strong> 기능을 포함합니다. 게임
+기록·에너지·설정은 기본적으로 <strong>사용자 기기 로컬에</strong>
+저장되며, 추가로 리더보드 참여를 위해 일부 기록이 Firebase 서버에
+저장됩니다. 기본 사용 경로에서는 이름·이메일·전화번호를 앱에 직접
+입력하지 않지만, 사용자가 <strong>선택적으로</strong> 소셜 계정 연동
+메뉴를 사용하는 경우 연동 제공자로부터 이메일과 이름이 수신됩니다
+(§5-1). 다음 네 경로로 일부 데이터가 외부로 전송됩니다.</p>
+<ol type="1">
+<li><strong>광고 송출</strong> — Google AdMob 에 일부 기기·광고 데이터
+전송 (아래 §2)</li>
+<li><strong>익명 계정 및 리더보드 기록 동기화</strong> — 앱 첫 실행 시
+Google Firebase 가 <strong>익명 로그인 ID (UID)</strong> 를 자동
+발급하고, UID·자동 생성 닉네임·시즌 리더보드 기록·시즌 우승 기록 등이
+Firebase 서버에 저장됩니다 (아래 §4, §5-1).</li>
+<li><strong>선택적 소셜 계정 연동</strong> — 사용자가 설정 메뉴에서
+Google 또는 Apple 계정을 <strong>직접 연동</strong>하면, 해당 제공자의
+OAuth 인증 토큰이 Firebase Authentication 에 전송되어 기존 익명 UID 와
+바인딩됩니다 (아래 §4, §5-1). 연동하지 않으면 이 경로는 발생하지
+않습니다.</li>
+<li><strong>시즌 리더보드 및 명예의 전당 공개 조회</strong> — 시즌
+리더보드 (상위 100위) 와 명예의 전당 (시즌 1위 아카이브) 의
+<strong>닉네임·점수·달성 시각</strong> 은 본 앱 내에서 인증된 사용자
+전원이 조회할 수 있으며, 시즌 우승 기록 스냅샷
+(<code>season_winners</code>) 은 <strong>비로그인 상태에서도 공개 API 로
+조회 가능</strong>한 공개 데이터입니다 (§4, §5-1).</li>
+</ol>
+<h3 id="법적-근거">법적 근거</h3>
+<p>Firebase 익명 UID 발급·리더보드 기록 전송은 본 앱의 핵심 기능 (시즌
+리더보드, 명예의 전당, 시즌 우승 뱃지) 제공을 위한 <strong>계약
+이행</strong> 근거로 자동 발생합니다 (GDPR Article 6(1)(b), 개인정보
+보호법 §15 제1항 제4호). 광고 목적의 추적 (AdMob ATT / UMP) 은 이와
+<strong>독립적</strong>으로 사용자의 별도 동의를 받으며, 동의를 거부해도
+게임 플레이·리더보드 참여 자체는 유지됩니다. 단, 비개인화 광고는 여전히
+송출될 수 있습니다 (§2).</p>
+<h2 id="2-자동으로-수집되는-정보-광고-목적">2. 자동으로 수집되는 정보
+(광고 목적)</h2>
+<p>Google AdMob SDK 가 광고 송출 및 측정을 위해 다음 정보를 자동으로
+수집·전송합니다.</p>
+<ul>
+<li><strong>광고 식별자</strong>: Android <code>AAID</code> (Advertising
+ID), iOS <code>IDFA</code> (Identifier For Advertisers)
+<ul>
+<li>iOS 14.5+ 에서는 ATT (App Tracking Transparency) 동의 시에만 IDFA 가
+제공되며, 거부 시 본 앱은 비개인화 광고만 요청합니다.</li>
+</ul></li>
+<li><strong>기기 정보</strong>: 모델, OS 버전, 기기 언어, 화면 크기</li>
+<li><strong>광역 IP 주소</strong>: AdMob 서버 단에서 수집</li>
+<li><strong>앱 내 상호작용</strong>: 광고 노출 / 클릭 / 보상형 광고 완료
+이벤트</li>
+<li><strong>EEA / UK / 스위스 / CCPA 대상 지역</strong>: Google UMP
+(User Messaging Platform) 동의 폼을 통해 사용자가 개인화 광고 제공
+여부를 선택합니다. 거부 시 비개인화 광고만 송출합니다.</li>
+</ul>
+<p>본 앱 자체는 위 데이터를 별도로 저장·로깅하지 않습니다. 전송은 SDK
+내부에서 이루어집니다.</p>
+<h2 id="3-결제-정보">3. 결제 정보</h2>
+<p>"광고 제거" 인앱 상품 (<code>remove_ads</code>, 비소모성, ₩2,900 /
+글로벌 자동 매핑) 구매 시:</p>
+<ul>
+<li>결제는 <strong>Google Play Billing (Android) / Apple App Store (iOS)
+가 직접 처리</strong>합니다. 카드 번호 등 결제 수단 정보는 본 앱과 본 앱
+서버에 전달되거나 저장되지 않습니다.</li>
+<li><strong>영수증 토큰 서버 검증</strong>: 구매 완료 직후 스토어가
+발급한 영수증 토큰 (<code>purchaseToken</code> /
+<code>receiptData</code>) 이 본 앱의 Firebase Cloud Functions
+(asia-northeast3) 를 <strong>경유</strong>해 Google Play Developer API /
+Apple App Store <code>/verifyReceipt</code> 로 전달되고 검증됩니다. 본
+앱 서버 Firestore 에는 <strong>토큰 원문을 저장하지 않으며</strong>,
+검증 결과 감사 로그 (§5-1 <code>purchase_verifications</code> 참조) 에만
+결제 분쟁 대응 목적으로 UID·플랫폼·상품 ID·검증 성공 여부가
+기록됩니다.</li>
+<li>로컬 저장은 구매 성공 여부를 나타내는 bool 플래그 하나
+(<code>ad_removal_purchased</code>) 입니다.</li>
+<li>구매 복원은 스토어가 관리하며, 설정 → "구매 복원" 버튼으로
+호출합니다.</li>
+<li>환불·결제 내역 조회는 Google Play / App Store 계정에서 직접
+처리됩니다.</li>
+</ul>
+<h2 id="4-제3자-제공">4. 제3자 제공</h2>
+<table>
+<thead>
+<tr>
+<th>제3자</th>
+<th>목적</th>
+<th>전송 데이터</th>
+<th>정책 링크</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google AdMob</td>
+<td>광고 송출 / 측정</td>
+<td>§2 의 자동 수집 항목</td>
+<td><a
+href="https://policies.google.com/technologies/ads">https://policies.google.com/technologies/ads</a></td>
+</tr>
+<tr>
+<td>Google Firebase (Authentication)</td>
+<td>익명 계정 발급·유지, 선택 시 OAuth 바인딩</td>
+<td>익명 UID / 연동 시 Google 또는 Apple OAuth 토큰·이메일</td>
+<td><a
+href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td>
+</tr>
+<tr>
+<td>Google Firebase (Firestore / Cloud Functions)</td>
+<td>계정 메타데이터 저장·검증, 시즌 리더보드 / 명예의 전당 운영, 치팅
+방지 (Anomaly Detection), 결제 영수증 검증 감사 로그</td>
+<td>§5-1 항목</td>
+<td><a
+href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td>
+</tr>
+<tr>
+<td>Google Play Developer API (Android)</td>
+<td>결제 영수증 서버 검증 — <code>purchases.products.get</code>
+호출</td>
+<td>purchaseToken (원문은 본 앱 서버에 미저장)</td>
+<td><a
+href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td>
+</tr>
+<tr>
+<td>Apple <code>verifyReceipt</code> (iOS)</td>
+<td>결제 영수증 서버 검증</td>
+<td>receipt-data (원문은 본 앱 서버에 미저장)</td>
+<td><a
+href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td>
+</tr>
+<tr>
+<td>Google Firebase (App Check)</td>
+<td>앱 무결성 검증 — 서버 호출 시 Play Integrity API / Apple DeviceCheck
+토큰 발급</td>
+<td>Play Integrity 검증 결과, DeviceCheck 토큰</td>
+<td><a
+href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td>
+</tr>
+<tr>
+<td>Google Cloud Logging (GCP)</td>
+<td>Cloud Functions 운영 로그 보관 (치팅 탐지 배치 결과 집계)</td>
+<td>Cloud Function 실행 로그. UID 평문은 기록하지 않음</td>
+<td><a
+href="https://cloud.google.com/logging/docs/privacy">https://cloud.google.com/logging/docs/privacy</a></td>
+</tr>
+<tr>
+<td>Google LLC (Google Sign-In, 선택 연동 시)</td>
+<td>익명 UID 에 Google 계정 바인딩</td>
+<td>Google 계정 이메일, 프로필 이름</td>
+<td><a
+href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td>
+</tr>
+<tr>
+<td>Apple Inc. (Sign in with Apple, 선택 연동 시)</td>
+<td>익명 UID 에 Apple ID 바인딩</td>
+<td>Apple 계정 이메일 (또는 Private Relay 주소), 첫 연동 시 이름</td>
+<td><a
+href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td>
+</tr>
+<tr>
+<td>Google Play Billing</td>
+<td>결제 처리 (Android)</td>
+<td>결제 수단 정보 (본 앱 미경유)</td>
+<td><a
+href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td>
+</tr>
+<tr>
+<td>Apple App Store</td>
+<td>결제 처리 (iOS)</td>
+<td>결제 수단 정보 (본 앱 미경유)</td>
+<td><a
+href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td>
+</tr>
+</tbody>
+</table>
+<p>Firebase 서비스는 Google LLC (미국) 이 운영하며, 데이터는 해당
+서비스의 기본 지역인 <strong>asia-northeast3 (서울)</strong> 리전에
+저장됩니다. 다만 Google 인프라 특성상 백업·복제 과정에서 다른 Google
+데이터센터 리전으로 전송될 수 있습니다.</p>
+<p>본 앱은 위 외의 제3자 (분석 SDK, 크래시 리포트 등) 를 포함하지
+않습니다.</p>
+<h2 id="5-로컬-저장-항목-기기-내부">5. 로컬 저장 항목 (기기 내부)</h2>
+<p>다음 항목은 <code>shared_preferences</code> 를 통해 <strong>사용자
+기기에만</strong> 저장되며 외부 전송되지 않습니다.</p>
+<ul>
+<li>최고 기록 (베이직 모드 시간 / 무한 모드 점수)</li>
+<li>에너지 잔량 및 회복 시각</li>
+<li>사운드 / 진동 설정</li>
+<li>광고 제거 구매 플래그</li>
+<li>최근 광고 노출 횟수 (일일 상한 계산용)</li>
+</ul>
+<h2 id="5-1-서버-저장-항목-firebase">5-1. 서버 저장 항목 (Firebase)</h2>
+<p>앱 최초 실행 시 Firebase 가 익명 UID 를 발급하고, 다음 메타데이터가
+Firestore 에 저장됩니다. 사용자가 직접 입력하는 정보는 닉네임과 선택적
+소셜 연동 항목뿐이며, 아래 외에 기기 연락처·위치·미디어 등은 서버로
+전송되지 않습니다.</p>
+<h3
+id="usersuid--계정-메타데이터-본인만-read-가능"><code>users/{UID}</code>
+— 계정 메타데이터 (본인만 read 가능)</h3>
+<ul>
+<li><strong>UID (익명 계정 식별자)</strong>: Firebase 가 자동 발급하는
+난수 문자열. 이메일·전화번호·기기 IMEI 등과 연결되지 않습니다.</li>
+<li><strong>자동 생성 닉네임</strong>: UID 앞 4자로 만든
+<code>Player-XXXX</code> 형식. 리더보드 노출 시 사용되며, 앱 설정에서
+변경 가능합니다 (변경 시 7일 쿨다운).</li>
+<li><strong>닉네임 마지막 변경 시각</strong>, <strong>계정 생성 시각
+(서버 시간)</strong></li>
+<li><strong>시즌 우승 이력 (<code>seasonWins</code>)</strong>: 시즌
+1위로 집계된 경우 해당 <code>seasonId</code> 가 모드별 배열에 영구
+append. 설정 화면의 개인 뱃지 표시에 사용됩니다.</li>
+<li><strong>차단 플래그 (<code>banned</code>)</strong>: 악성 점수 조작이
+자동 감지되거나 운영자가 확인한 경우 설정되는 내부 플래그. 기본값 false.
+탐지 사유 자체는 운영자 전용 별도 컬렉션 (<code>admin_notes</code> —
+아래 참조) 에 저장되며, 사용자 문서에는 차단 여부 (<code>banned</code>,
+<code>bannedAt</code>) 만 남습니다.</li>
+<li><strong>(선택) 연동 계정 이메일 / 이름</strong>: 사용자가 설정 →
+Google/Apple 연동을 직접 눌렀을 때에만, 해당 제공자가 반환한
+<strong>이메일 주소</strong> 와 (Apple 첫 연동 시 선택적으로)
+<strong>이름</strong> 이 Firebase Authentication 계정 레코드에
+저장됩니다. Firestore <code>users/{UID}</code> 문서에는 별도 복사되지
+않습니다. Apple Private Relay 주소
+(<code>@privaterelay.appleid.com</code>) 선택 시 실제 이메일은 전달되지
+않습니다. 연동 해제 시 필드 제거.</li>
+</ul>
+<h3
+id="season_scoresseasonidmodeuid--시즌-리더보드-엔트리-인증된-사용자-전원-read"><code>season_scores/{seasonId}/{mode}/{uid}</code>
+— 시즌 리더보드 엔트리 (인증된 사용자 전원 read)</h3>
+<ul>
+<li><strong>모드 (<code>mode</code>)</strong>: <code>basic</code> 또는
+<code>infinite</code>.</li>
+<li><strong>시즌 ID (<code>seasonId</code>)</strong>: 한국 시간 기준
+<code>YYYY-MM</code> 월별 문자열.</li>
+<li><strong>기록 값</strong>: basic 은 클리어 시간 <code>valueMs</code>
+(밀리초), infinite 는 누적 <code>valueTotal</code> (정수).</li>
+<li><strong>클라이언트 실측 플레이 시간
+(<code>clientPlayMs</code>)</strong>: 서버 측 정합성 검증용.</li>
+<li><strong>표시 닉네임 (<code>displayName</code>)</strong>: 제출 시점의
+<code>users.{UID}.nickname</code> 이 이 엔트리로 <strong>복사
+저장</strong>됩니다. 이후 닉네임을 변경해도 과거 시즌 엔트리의
+<code>displayName</code> 은 해당 시점 값으로 고정됩니다.</li>
+<li><strong>제출 시각 (<code>submittedAt</code>)</strong>, <strong>최초
+달성 시각 (<code>achievedAt</code>)</strong>.</li>
+</ul>
+<p>닉네임 변경이 과거 엔트리에 소급 반영되지 않는 것은 기록의 동일성
+보장을 위한 것입니다. 본인이 과거 엔트리에서 자신의 닉네임을 제거하고
+싶다면 §8 의 "내 데이터 삭제" 를 이용해 주세요.</p>
+<h3
+id="submissions_logauto-id--원본-제출-로그-클라이언트-접근-불가"><code>submissions_log/{auto-id}</code>
+— 원본 제출 로그 (클라이언트 접근 불가)</h3>
+<p>제출된 각 기록의 원본. 치팅 탐지 배치 (Anomaly Detection) 의 입력과
+운영자 감사 추적에 사용됩니다.</p>
+<ul>
+<li><strong>UID</strong>, <strong>모드</strong>, <strong>값 (valueMs
+또는 valueTotal)</strong>, <strong>clientPlayMs</strong>, <strong>제출
+시각</strong>, <strong>수락 여부</strong>.</li>
+<li>Firestore TTL 정책으로 <strong>제출 후 7일 후 자동 만료</strong>.
+수락/거절 모두 기록됩니다.</li>
+</ul>
+<h3
+id="rate_limitsuid--제출-빈도-제한-클라이언트-접근-불가"><code>rate_limits/{uid}</code>
+— 제출 빈도 제한 (클라이언트 접근 불가)</h3>
+<p>분당 5회 이하의 제출 빈도를 강제하기 위한 창(window) 카운터.
+<strong>windowStart</strong> 와 <strong>count</strong> 만 저장하며
+24시간 내에 재활용·갱신됩니다.</p>
+<h3
+id="season_winnersmodeentriesseasonid--시즌-우승-아카이브-공개--비로그인-조회-가능"><code>season_winners/{mode}/entries/{seasonId}</code>
+— 시즌 우승 아카이브 (<strong>공개 — 비로그인 조회 가능</strong>)</h3>
+<p>시즌 종료 시 자동 집계되어 영구 보관되는 공개 아카이브입니다.</p>
+<ul>
+<li><strong>UID, 닉네임, 기록 값, 달성 시각, 시즌 ID, 롤오버
+시각</strong>.</li>
+<li>본 컬렉션과 <code>hall_of_fame/{mode}</code> (모드별 역대 최고 단일
+기록) 는 Firestore 보안 규칙상 <code>allow read: if true</code> 로
+설정돼 있어, 앱 외부의 공개 API 로도 조회 가능한 <strong>공개
+데이터</strong> 입니다. 1위 등재 자체가 일반에 공개되는 성격의 기록이며,
+이는 본 앱의 "명예의 전당" 설계 의도이자 기능의 전제입니다.</li>
+<li><strong>삭제 처리</strong>: 사용자가 §8 "내 데이터 삭제" 를 호출하면
+본인 닉네임은 <code>Player-Deleted</code> 로 익명화 (HoF 와 동일 처리
+원칙) 되며, 점수·날짜·UID 는 명예의 전당/시즌 아카이브의 무결성 보전을
+위해 잔류합니다. 이는 GDPR Article 17(3)(d) "공익·통계·역사적 기록" 및
+시즌 결과 발표에 대한 <strong>계약·약정 이행</strong> 예외에
+해당합니다.</li>
+</ul>
+<h3
+id="purchase_verificationsauto-id--iap-영수증-검증-감사-로그-클라이언트-접근-불가"><code>purchase_verifications/{auto-id}</code>
+— IAP 영수증 검증 감사 로그 (클라이언트 접근 불가)</h3>
+<p>결제 영수증이 서버 검증 (<code>verifyPurchase</code> Cloud Function)
+을 통과·실패할 때마다 기록됩니다. 목적은 결제 분쟁·환불 문의·치팅 대응.
+본 앱 내 "광고 제거" 버튼 및 "구매 복원" 버튼이 호출될 때마다 1엔트리
+추가.</p>
+<ul>
+<li><strong>UID</strong>, <strong>플랫폼</strong> (<code>android</code>
+/ <code>ios</code>), <strong>상품 ID</strong> (<code>remove_ads</code>),
+<strong>검증 성공 여부</strong> (<code>verified: boolean</code>),
+<strong>실패 사유</strong> (<code>reason</code>: 예
+<code>verifier_not_configured</code>, <code>play_api_*</code>,
+<code>status_*</code>, <code>product_mismatch</code> 등), <strong>기록
+시각</strong>.</li>
+<li><strong>영수증 토큰 원문 (<code>purchaseToken</code> /
+<code>receiptData</code>) 은 저장하지 않습니다.</strong> 원문은 Cloud
+Function 메모리에서 Google/Apple 검증 API 로 경유 전달된 후
+폐기됩니다.</li>
+<li>§8 "내 데이터 삭제" 호출 시 본인 UID 의 엔트리도 함께
+삭제됩니다.</li>
+</ul>
+<h3
+id="admin_notesuid--운영자-전용-제재탐지-메모-클라이언트-접근-불가"><code>admin_notes/{uid}</code>
+— 운영자 전용 제재/탐지 메모 (클라이언트 접근 불가)</h3>
+<p>치팅 탐지 자동 배치 (<code>anomalyDetection</code>) 가 판정한 제재
+사유 및 운영자가 직접 남긴 메모가 저장됩니다.</p>
+<ul>
+<li><strong>탐지 사유</strong> (<code>reason</code>: 예
+<code>anomaly_tap_variance</code>), <strong>설정 시각</strong>
+(<code>setAt</code>), <strong>출처</strong> (<code>source</code>: 예
+<code>anomalyDetection</code>).</li>
+<li>사용자 본인 포함 어떤 클라이언트도 read 할 수 없습니다. GCP Cloud
+Logging 과 달리 UID 와 직접 연결되므로, §8 "내 데이터 삭제" 호출 시 함께
+제거됩니다.</li>
+<li>탐지 임계·알고리즘 역설계 방지를 위해 사용자 문서
+(<code>users/{UID}</code>) 에는 노출되지 않습니다. 대신 이의 제기 경로
+(§8) 로 운영자에게 수동 재검토 요청이 가능합니다.</li>
+</ul>
+<h3
+id="moderation_logauto-id--운영자-수동-조치-감사-추적-클라이언트-접근-불가"><code>moderation_log/{auto-id}</code>
+— 운영자 수동 조치 감사 추적 (클라이언트 접근 불가)</h3>
+<p>운영자가 <code>adminRedactNickname</code> 등 수동 moderation 도구를
+호출했을 때의 감사 로그.</p>
+<ul>
+<li><strong>조치 유형</strong> (<code>action</code>: 예
+<code>redact_nickname</code>), <strong>대상 UID</strong>
+(<code>targetUid</code>), <strong>수행자 UID</strong>
+(<code>byUid</code>), <strong>사유 요약</strong> (<code>reason</code>:
+운영자 입력 200자 이내), <strong>조치 시각</strong>
+(<code>at</code>).</li>
+<li>moderation 이력의 불변 감사 추적이 목적이며 본인 호출 플로우는
+아니므로 §8 "내 데이터 삭제" 에서도 유지됩니다. 단, 일정 시간 (예: 수집
+후 2년) 경과 시 배치로 일괄 파기됩니다.</li>
+</ul>
+<h3 id="cloud-functions-운영-로그-gcp-cloud-logging">Cloud Functions
+운영 로그 (GCP Cloud Logging)</h3>
+<ul>
+<li>submitScore, rolloverSeason, anomalyDetection, deleteAccount,
+updateNickname, verifyPurchase, adminRedactNickname 의 호출/실패 로그가
+Google Cloud Logging 의 기본 30일 버킷에 자동 저장됩니다.</li>
+<li>본 앱은 <strong>UID 평문·이메일·영수증 토큰을 운영 로그에 기록하지
+않습니다</strong>. 로그 레벨은 에러 코드·집계 수치·익명 통계로
+한정합니다.</li>
+</ul>
+<h2 id="6-수집하지-않는-정보">6. 수집하지 않는 정보</h2>
+<ul>
+<li>전화번호</li>
+<li>위치 (GPS / 네트워크)</li>
+<li>연락처, 사진, 마이크, 카메라</li>
+<li>파일 시스템 접근 (앱 샌드박스 외부)</li>
+</ul>
+<p>※ 이메일과 이름은 기본 플레이에서는 수집하지 않지만, 사용자가 설정 →
+Google/Apple 연동을 <strong>직접</strong> 실행한 경우에 한해 §5-1 에
+기술된 범위 내에서 수신·저장됩니다. 연동하지 않으면 수집되지
+않습니다.</p>
+<h2 id="7-아동-관련-coppa">7. 아동 관련 (COPPA)</h2>
+<p>본 앱은 <strong>13세 미만 아동을 대상으로 하지 않습니다 (not directed
+at children under 13)</strong>. AdMob 요청 시 광고 콘텐츠 등급은 G (모든
+연령) 로 설정되며, COPPA 관련 태그 (TFCD/TFUA) 는 unspecified 로 보내
+사용자/스토어 설정에 따릅니다.</p>
+<h2 id="8-사용자-권리">8. 사용자 권리</h2>
+<ul>
+<li><p><strong>로컬 데이터 삭제</strong>: 앱을 삭제하면 모든 기기 내
+데이터가 함께 제거됩니다. 설정 → "기록 초기화" 로 로컬 기록만 즉시
+삭제할 수도 있습니다.</p></li>
+<li><p><strong>서버 데이터 삭제</strong>: 앱 내 <strong>설정 → "내
+데이터 삭제"</strong> 로 즉시 처리됩니다 — <code>users/{UID}</code>
+문서, 현재·직전 시즌 랭크 본인 행, 제출 로그, Firebase Auth 계정 모두
+영구 삭제. 앱 삭제만으로는 서버 데이터가 자동 제거되지 않으니 본 메뉴를
+이용해 주세요. 본인이 <strong>명예의 전당</strong>
+(<code>hall_of_fame</code>, 모드별 역대 최고 단일 기록) 또는
+<strong>시즌 우승 아카이브</strong> (<code>season_winners</code>, 월별
+1위 스냅샷) 에 등재된 경우 해당 행은 닉네임이
+<code>Player-Deleted</code> 로 익명화되며, 점수·달성 시각·UID 는 시즌
+결과 발표의 무결성과 "이미 배출된 시즌 뱃지는 소급 박탈되지 않는다" 는
+약정 이행을 위해 잔류합니다 (GDPR Article 17(3)(d) "공익·역사적 기록"
+예외). 이는 시즌 우승 자체가 일반에 공개되는 성격의 기록임에 따른
+것입니다. 인앱 메뉴를 신뢰할 수 있는 본인 인증 경로로 운영하므로 가능한
+한 메뉴를 직접 사용해 주세요. 메뉴 사용이 불가능한 예외적 상황 (예: 기기
+분실 후 동일 익명 UID 복구 불가) 에서만 운영자 연락처로 UID 와 함께
+요청해 주시면 추가 본인 확인 후 14영업일 이내 처리합니다.</p></li>
+<li><p><strong>치팅 자동 판정에 대한 이의 제기 (자동화된 결정)</strong>:
+운영자는 주기적 배치 (<code>anomalyDetection</code>) 로 비정상 기록을
+자동 검사합니다. 본인 계정이 차단 (<code>banned=true</code>) 된 것으로
+의심되면 운영자 연락처 (<code>sksms17456@naver.com</code>) 로 UID 와
+함께 이의 제기 요청을 보내주세요. 14영업일 내 수동 재검토 후 결과를
+회신합니다 (GDPR Article 22 자동 프로세싱 이의 제기권).</p></li>
+<li><p><strong>소셜 연동 해제</strong>: <strong>설정 → "Google 연동"
+또는 "Apple 연동" → "연결됨" 탭 → "해제"</strong> 로 언제든 해제할 수
+있습니다. 해제 후 "내 데이터 삭제" 까지 실행하면 Firebase Auth 계정
+레코드의 이메일·이름도 즉시 함께 삭제됩니다.</p></li>
+<li><p><strong>iOS ATT 철회</strong>: iOS 설정 → 개인정보 보호 및 보안 →
+추적 → "1 to 50" 토글</p></li>
+<li><p><strong>GDPR / CCPA</strong>: EEA / 영국 / 스위스 / 캘리포니아
+거주자에게는 최초 실행 시 UMP 동의 폼이 1회 표시됩니다. 동의를
+철회·변경하려면 앱을 삭제 후 재설치하시거나, 운영자 연락처로 요청하시면
+14영업일 내 처리합니다.</p></li>
+<li><p><strong>광고 식별자 재설정</strong>: 기기 설정에서 언제든 AAID /
+IDFA 를 초기화할 수 있습니다.</p></li>
+</ul>
+<h2 id="9-데이터-보관-기간">9. 데이터 보관 기간</h2>
+<ul>
+<li><strong>로컬 데이터</strong>: 앱 삭제 시 즉시 삭제.</li>
+<li><strong>Firebase Auth UID 및 <code>users/{UID}</code> 문서</strong>:
+사용자가 §8 의 "내 데이터 삭제" 메뉴를 사용하기 전까지 보관됩니다. 메뉴
+호출 시 즉시 (보통 수 초 이내), 운영자 수동 처리 요청 시 14영업일 이내
+영구 삭제.</li>
+<li><strong><code>season_scores/{seasonId}/{mode}/{uid}</code></strong>:
+시즌 리더보드 기간 동안 유지. 내 데이터 삭제 메뉴 호출 시 현재·직전 시즌
+본인 행 즉시 삭제.</li>
+<li><strong><code>submissions_log</code> (제출 원본)</strong>: Firestore
+TTL 정책으로 <strong>제출 후 7일 후 자동 만료</strong>. 내 데이터 삭제
+메뉴 호출 시 본인 엔트리는 일괄 즉시 삭제 (1회 호출 상한 5,000건 —
+초과분은 다음 호출 또는 7일 TTL 내 자동 삭제).</li>
+<li><strong><code>rate_limits/{uid}</code></strong>: 슬라이딩 1분
+창이므로 사실상 1분 후 재활용. 내 데이터 삭제 시 즉시 제거.</li>
+<li><strong><code>season_winners/{mode}/entries/{seasonId}</code> /
+<code>hall_of_fame/{mode}</code></strong>: 명예의 전당·시즌 아카이브
+무결성 보전을 위해 <strong>영구 보관</strong>. §8 "내 데이터 삭제" 호출
+시 본인 닉네임만 <code>Player-Deleted</code> 로 익명화, 점수·UID·달성
+시각은 잔류 (GDPR Article 17(3)(d) 예외).</li>
+<li><strong><code>purchase_verifications</code> (IAP 검증 감사
+로그)</strong>: 결제 분쟁·환불 문의·회계 감사 대응 목적으로 보관. 정기
+정리 배치는 향후 도입 예정이며, 도입 전까지 원칙적 상한은 <strong>최대
+1년</strong> 입니다. 배치 도입 후에는 상한 경과 시 자동 파기됩니다. §8
+"내 데이터 삭제" 호출 시 본인 UID 엔트리는 배치 도입 여부와 무관하게
+즉시 삭제.</li>
+<li><strong><code>admin_notes/{uid}</code> (제재 사유)</strong>: 사용자
+본인이 차단 상태인 동안 유지. §8 "내 데이터 삭제" 로 계정 삭제 시 함께
+즉시 제거.</li>
+<li><strong><code>moderation_log</code> (운영자 수동 조치
+로그)</strong>: 불변 감사 추적이 목적이므로 "내 데이터 삭제" 대상에서
+제외. 정기 파기 배치는 향후 도입 예정이며, 원칙적 상한은
+<strong>2년</strong> 입니다.</li>
+<li><strong>GCP Cloud Logging 운영 로그</strong>: Google 기본 30일 버킷
+자동 순환. UID 평문을 기록하지 않음.</li>
+<li><strong>Google AdMob 측 데이터</strong>: Google 정책에
+따릅니다.</li>
+</ul>
+<h2 id="10-정책-변경">10. 정책 변경</h2>
+<p>본 방침은 기능 변경 또는 법령 개정에 따라 갱신될 수 있으며, 중대한
+변경 시 앱 내 공지 또는 스토어 게시 페이지로 안내합니다. 최근 시행일은
+문서 상단에 표기됩니다.</p>
+<hr />
+<h1 id="privacy-policy--1-to-50-english">Privacy Policy — 1 to 50
+(English)</h1>
+<p><strong>Effective date</strong>: 2026-04-24 <strong>App</strong>: 1
+to 50 (Flutter, Android / iOS) <strong>Operator contact</strong>: <a
+href="mailto:sksms17456@naver.com">sksms17456@naver.com</a></p>
+<p>This document describes the privacy practices of the "1 to 50" mobile
+game app ("the App"). The Korean version above is authoritative; this
+English version is provided for convenience.</p>
+<h2 id="1-overview">1. Overview</h2>
+<p>The App is a single-player number game that includes <strong>monthly
+seasonal leaderboards, a Hall of Fame, and season winner
+badges</strong>. Gameplay records, energy, and preferences are stored
+primarily on the user's device; in addition, certain records are stored
+on Firebase servers to enable leaderboard participation. The App does
+not require any name, email, or phone number for default use, but if the
+user <strong>voluntarily</strong> taps the Google or Apple link button
+in Settings, the provider returns the email and name to the app (see
+§5-1). Four external data paths exist:</p>
+<ol type="1">
+<li><strong>Ad serving</strong> — device and advertising data is
+transmitted to Google AdMob (see §2).</li>
+<li><strong>Anonymous account and leaderboard sync</strong> — on first
+launch, Google Firebase automatically issues an <strong>anonymous user
+ID (UID)</strong>, and UID, auto-generated nickname, season leaderboard
+entries, and season winner records are stored on Firebase servers (see
+§4, §5-1).</li>
+<li><strong>Optional social account linking</strong> — when the user
+taps Google or Apple link in Settings, that provider's OAuth credential
+is sent to Firebase Authentication and bound to the existing anonymous
+UID (see §4, §5-1). Without linking, this path does not occur.</li>
+<li><strong>Public season leaderboard and Hall of Fame access</strong> —
+in-app leaderboards (top 100) and the Hall of Fame display nickname,
+score, and achievement time to authenticated users; season winner
+snapshots (<code>season_winners</code>) are publicly readable even by
+unauthenticated clients (see §4, §5-1).</li>
+</ol>
+<h3 id="legal-basis">Legal Basis</h3>
+<p>Firebase anonymous UID issuance and leaderboard record transmission
+occur automatically as a matter of <strong>contract performance</strong>
+necessary to provide the App's core features (seasonal leaderboard, Hall
+of Fame, season winner badges) — GDPR Article 6(1)(b), Korea PIPA
+§15(1)(4). Ad-tracking (AdMob ATT / UMP) is handled
+<strong>separately</strong> with explicit user consent; declining still
+allows gameplay and leaderboard participation, with non-personalized ads
+being served (see §2).</p>
+<h2 id="2-automatically-collected-information-advertising">2.
+Automatically Collected Information (Advertising)</h2>
+<p>The Google AdMob SDK collects and transmits the following for ad
+serving and measurement:</p>
+<ul>
+<li><strong>Advertising identifier</strong>: Android <code>AAID</code>,
+iOS <code>IDFA</code>
+<ul>
+<li>On iOS 14.5+, <code>IDFA</code> is available only after the user
+grants App Tracking Transparency (ATT) consent. On denial, the App
+requests non-personalized ads only.</li>
+</ul></li>
+<li><strong>Device info</strong>: model, OS version, device language,
+screen size</li>
+<li><strong>Coarse IP address</strong>: collected server-side by
+AdMob</li>
+<li><strong>In-app interactions</strong>: ad impressions, clicks,
+rewarded completion events</li>
+<li><strong>EEA / UK / Switzerland / CCPA regions</strong>: user choice
+for personalized ads is collected via Google UMP consent form. If
+declined, non-personalized ads are served.</li>
+</ul>
+<p>The App itself does not retain or log these fields; transmission
+happens inside the SDK.</p>
+<h2 id="3-payment-information">3. Payment Information</h2>
+<p>For the "Remove Ads" in-app purchase (<code>remove_ads</code>,
+non-consumable, approx. ₩2,900 / globally mapped):</p>
+<ul>
+<li>Payment is handled directly by <strong>Google Play Billing (Android)
+/ Apple App Store (iOS)</strong>. Card numbers and payment instruments
+are never passed through the App or our server.</li>
+<li><strong>Server-side receipt verification</strong>: right after the
+purchase, the store-issued receipt token (<code>purchaseToken</code> /
+<code>receiptData</code>) is <strong>relayed through</strong> our
+Firebase Cloud Functions (asia-northeast3) to the Google Play Developer
+API / Apple <code>/verifyReceipt</code> endpoint. <strong>The token
+itself is NOT stored in our Firestore</strong>; only a verification
+audit log is kept (see §5-1 <code>purchase_verifications</code>)
+containing UID, platform, product ID, and verification result — retained
+for purchase dispute handling.</li>
+<li>The App locally stores only a boolean flag
+(<code>ad_removal_purchased</code>) indicating purchase success.</li>
+<li>Restore is managed by the store and can be invoked via
+<strong>Settings → Restore Purchases</strong>.</li>
+<li>Refunds and purchase history must be handled through the user's
+Google Play / Apple account.</li>
+</ul>
+<h2 id="4-third-parties">4. Third Parties</h2>
+<table>
+<thead>
+<tr>
+<th>Third party</th>
+<th>Purpose</th>
+<th>Data sent</th>
+<th>Policy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google AdMob</td>
+<td>Ad serving &amp; measurement</td>
+<td>Fields in §2</td>
+<td><a
+href="https://policies.google.com/technologies/ads">https://policies.google.com/technologies/ads</a></td>
+</tr>
+<tr>
+<td>Google Firebase (Authentication)</td>
+<td>Issue and maintain anonymous account; bind OAuth credential on user
+opt-in</td>
+<td>Anonymous UID; on linking, Google or Apple OAuth token and
+email</td>
+<td><a
+href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td>
+</tr>
+<tr>
+<td>Google Firebase (Firestore / Cloud Functions)</td>
+<td>Store and verify account metadata, run seasonal leaderboard / Hall
+of Fame, anti-cheating (Anomaly Detection), IAP receipt verification
+audit log</td>
+<td>Fields in §5-1</td>
+<td><a
+href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td>
+</tr>
+<tr>
+<td>Google Play Developer API (Android)</td>
+<td>Server-side receipt verification —
+<code>purchases.products.get</code></td>
+<td>purchaseToken (not stored on our server)</td>
+<td><a
+href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td>
+</tr>
+<tr>
+<td>Apple <code>verifyReceipt</code> (iOS)</td>
+<td>Server-side receipt verification</td>
+<td>receipt-data (not stored on our server)</td>
+<td><a
+href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td>
+</tr>
+<tr>
+<td>Google Firebase (App Check)</td>
+<td>App integrity verification — Play Integrity / DeviceCheck tokens for
+server calls</td>
+<td>Play Integrity verdict, DeviceCheck token</td>
+<td><a
+href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></td>
+</tr>
+<tr>
+<td>Google Cloud Logging (GCP)</td>
+<td>Cloud Function operational logs (aggregated anti-cheating batch
+results)</td>
+<td>Function execution logs. No plaintext UIDs retained.</td>
+<td><a
+href="https://cloud.google.com/logging/docs/privacy">https://cloud.google.com/logging/docs/privacy</a></td>
+</tr>
+<tr>
+<td>Google LLC (Google Sign-In, if linked)</td>
+<td>Bind Google account to anonymous UID</td>
+<td>Google account email, profile name</td>
+<td><a
+href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td>
+</tr>
+<tr>
+<td>Apple Inc. (Sign in with Apple, if linked)</td>
+<td>Bind Apple ID to anonymous UID</td>
+<td>Apple account email (or Private Relay address), name on first
+link</td>
+<td><a
+href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td>
+</tr>
+<tr>
+<td>Google Play Billing</td>
+<td>Payment (Android)</td>
+<td>Payment instrument (not routed through App)</td>
+<td><a
+href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td>
+</tr>
+<tr>
+<td>Apple App Store</td>
+<td>Payment (iOS)</td>
+<td>Payment instrument (not routed through App)</td>
+<td><a
+href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td>
+</tr>
+</tbody>
+</table>
+<p>Firebase services are operated by Google LLC (United States). Data is
+stored in the <strong>asia-northeast3 (Seoul)</strong> region by
+default, though Google's infrastructure may replicate to other Google
+data-center regions for backup and reliability.</p>
+<p>The App integrates no other third parties (no analytics SDKs, no
+crash reporters, etc.).</p>
+<h2 id="5-locally-stored-items-on-device-only">5. Locally Stored Items
+(on-device only)</h2>
+<p>The following are stored via <code>shared_preferences</code> on the
+user's device and are never transmitted:</p>
+<ul>
+<li>Best scores (basic mode time / infinite mode score)</li>
+<li>Energy balance and regen timestamp</li>
+<li>Sound / vibration preferences</li>
+<li>Ad-removal purchase flag</li>
+<li>Recent ad impression count (used for daily cap)</li>
+</ul>
+<h2 id="5-1-server-stored-items-firebase">5-1. Server-Stored Items
+(Firebase)</h2>
+<p>On first launch, Firebase issues an anonymous UID. The following is
+stored in Firestore. The user directly enters only the nickname (and
+optional social-link values); no contacts, location, or media are
+transmitted.</p>
+<h3
+id="usersuid--account-metadata-owner-only-read"><code>users/{UID}</code>
+— Account metadata (owner-only read)</h3>
+<ul>
+<li><strong>UID</strong>: a random anonymous identifier. Not linked to
+email, phone, IMEI, or any other identifier.</li>
+<li><strong>Auto-generated nickname</strong> (<code>Player-XXXX</code>
+from UID's first four chars, editable in settings with a 7-day
+cooldown).</li>
+<li><strong>Last nickname change timestamp</strong>, <strong>account
+creation timestamp</strong>.</li>
+<li><strong>Season wins (<code>seasonWins</code>)</strong>: if you rank
+#1 in a season, the <code>seasonId</code> is permanently appended per
+mode for badge display.</li>
+<li><strong>Banned flag</strong>: internal flag set by anti-cheating
+detection or operator review. Detection reasons themselves are stored in
+an operator-only separate collection (<code>admin_notes</code> — see
+below); the user document only retains <code>banned</code> /
+<code>bannedAt</code>.</li>
+<li><strong>(Optional) Linked-account email / name</strong>: stored in
+the Firebase Authentication account record <strong>only</strong> when
+the user taps Link Google / Link Apple. Not copied into the Firestore
+<code>users/{UID}</code> document. Apple Private Relay
+(<code>@privaterelay.appleid.com</code>) hides the real email. Unlinking
+clears these fields.</li>
+</ul>
+<h3
+id="season_scoresseasonidmodeuid--leaderboard-entry-read-by-all-authenticated-users"><code>season_scores/{seasonId}/{mode}/{uid}</code>
+— Leaderboard entry (read by all authenticated users)</h3>
+<ul>
+<li><strong>Mode</strong> (<code>basic</code> / <code>infinite</code>),
+<strong>seasonId</strong> (KST <code>YYYY-MM</code>),
+<strong>value</strong> (<code>valueMs</code> or
+<code>valueTotal</code>), <strong>clientPlayMs</strong>,
+<strong>displayName</strong>, <strong>submittedAt</strong>,
+<strong>achievedAt</strong>.</li>
+<li>The <code>displayName</code> at submission time is
+<strong>copied</strong> into this entry and does not retroactively
+update when the user later changes their nickname. This preserves record
+integrity. To remove your name from past entries, use §8 "Delete My
+Data".</li>
+</ul>
+<h3
+id="submissions_logauto-id--raw-submission-log-no-client-access"><code>submissions_log/{auto-id}</code>
+— Raw submission log (no client access)</h3>
+<p>Input for anti-cheating batches and operator audit. Contains UID,
+mode, value, clientPlayMs, submission timestamp, acceptance.
+<strong>Auto-expires 7 days after submission</strong> via Firestore TTL.
+Both accepted and rejected submissions are recorded.</p>
+<h3
+id="rate_limitsuid--submission-rate-limiter-no-client-access"><code>rate_limits/{uid}</code>
+— Submission rate limiter (no client access)</h3>
+<p>Stores a rolling window counter (<code>windowStart</code>,
+<code>count</code>) enforcing 5 submissions per minute.
+Recycled/refreshed within 24 hours.</p>
+<h3
+id="season_winnersmodeentriesseasonid--season-winners-archive-publicly-readable-including-anonymous-clients"><code>season_winners/{mode}/entries/{seasonId}</code>
+— Season winners archive (<strong>publicly readable, including anonymous
+clients</strong>)</h3>
+<p>Permanent archive built at season close. Contains <strong>UID,
+nickname, value, achievedAt, seasonId, rolledOverAt</strong>.</p>
+<p>Together with <code>hall_of_fame/{mode}</code> (all-time best single
+records per mode), this collection is marked
+<code>allow read: if true</code> in Firestore security rules —
+<strong>publicly accessible data</strong>, readable by external APIs as
+well. This is intentional: being #1 in a season is a publicly announced
+record by design of the Hall of Fame feature.</p>
+<p><strong>Deletion policy</strong>: invoking §8 "Delete My Data"
+anonymizes your nickname to <code>Player-Deleted</code> (same treatment
+as Hall of Fame); the score, date, and UID are retained for archive
+integrity. This falls under GDPR Article 17(3)(d) ("public interest,
+statistical, historical archiving") and the app's commitment that
+<em>awarded season badges are not retroactively revoked</em>.</p>
+<h3
+id="purchase_verificationsauto-id--iap-receipt-verification-audit-log-no-client-access"><code>purchase_verifications/{auto-id}</code>
+— IAP receipt verification audit log (no client access)</h3>
+<p>Records every receipt verification call through our
+<code>verifyPurchase</code> Cloud Function, for purchase disputes,
+refund handling, and anti-cheating.</p>
+<ul>
+<li><strong>UID</strong>, <strong>platform</strong>
+(<code>android</code> / <code>ios</code>), <strong>productId</strong>
+(<code>remove_ads</code>), <strong>verified</strong> (boolean),
+<strong>reason</strong> (e.g. <code>verifier_not_configured</code>,
+<code>play_api_*</code>, <code>status_*</code>,
+<code>product_mismatch</code>), <strong>timestamp</strong>.</li>
+<li><strong>Receipt token originals (<code>purchaseToken</code> /
+<code>receiptData</code>) are NOT stored.</strong> The token is relayed
+from the Cloud Function to Google/Apple verification endpoints in-memory
+and discarded after the call.</li>
+<li>On §8 "Delete My Data" invocation, your UID entries are deleted
+together.</li>
+</ul>
+<h3
+id="admin_notesuid--operator-only-ban-reason--moderation-note-no-client-access"><code>admin_notes/{uid}</code>
+— Operator-only ban reason / moderation note (no client access)</h3>
+<p>Stores ban reasons determined by the automated anti-cheating batch
+(<code>anomalyDetection</code>) and any operator-added notes.</p>
+<ul>
+<li><strong>reason</strong> (e.g. <code>anomaly_tap_variance</code>),
+<strong>setAt</strong>, <strong>source</strong> (e.g.
+<code>anomalyDetection</code>).</li>
+<li>Not readable by any client, including the owner. Unlike GCP Cloud
+Logging, this is directly tied to the UID, so §8 "Delete My Data"
+removes it together.</li>
+<li>Kept separate from <code>users/{UID}</code> to prevent
+reverse-engineering of detection thresholds. Users who believe they are
+wrongly flagged may appeal via the operator email described in §8.</li>
+</ul>
+<h3
+id="moderation_logauto-id--operator-manual-action-audit-trail-no-client-access"><code>moderation_log/{auto-id}</code>
+— Operator manual-action audit trail (no client access)</h3>
+<p>Immutable audit trail for operator-executed moderation tools such as
+<code>adminRedactNickname</code>.</p>
+<ul>
+<li><strong>action</strong> (e.g. <code>redact_nickname</code>),
+<strong>targetUid</strong>, <strong>byUid</strong>,
+<strong>reason</strong> (operator note, ≤ 200 chars),
+<strong>at</strong>.</li>
+<li>This is an audit trail rather than user-owned data; not removed by
+§8 "Delete My Data". A periodic purge batch is planned; until then, the
+intended upper bound on retention is <strong>2 years</strong>.</li>
+</ul>
+<h3 id="cloud-functions-operational-logs-gcp-cloud-logging">Cloud
+Functions operational logs (GCP Cloud Logging)</h3>
+<ul>
+<li>Call/error logs for submitScore, rolloverSeason, anomalyDetection,
+deleteAccount, updateNickname, verifyPurchase, adminRedactNickname are
+retained for ~30 days in Google Cloud Logging's default bucket.</li>
+<li>The App <strong>does not write plaintext UIDs, emails, or receipt
+tokens to operational logs</strong>. Log content is limited to error
+codes, aggregate counts, and anonymous statistics.</li>
+</ul>
+<h2 id="6-information-not-collected">6. Information NOT Collected</h2>
+<ul>
+<li>Phone number</li>
+<li>Location (GPS / network)</li>
+<li>Contacts, photos, microphone, camera</li>
+<li>File system access beyond app sandbox</li>
+</ul>
+<p>Note: email and name are not collected in default play, and are only
+received within the scope described in §5-1 if the user explicitly taps
+Settings → Link Google / Link Apple. If you do not link, nothing is
+collected.</p>
+<h2 id="7-children-coppa">7. Children (COPPA)</h2>
+<p>The App is <strong>not directed at children under 13</strong>. AdMob
+requests are tagged with content rating G (general audience);
+COPPA-related tags (<code>TFCD</code>/<code>TFUA</code>) are sent as
+<code>unspecified</code>, deferring to user/store settings.</p>
+<h2 id="8-user-rights">8. User Rights</h2>
+<ul>
+<li><p><strong>Local data deletion</strong>: uninstalling the App
+removes all on-device data. Alternatively, Settings → "Reset Records"
+clears local records immediately.</p></li>
+<li><p><strong>Server data deletion</strong>: use the in-app
+<strong>Settings → "Delete My Data"</strong> option for immediate
+removal — your <code>users/{UID}</code> document, your current and
+previous season leaderboard rows, submission logs, and the Firebase Auth
+account are all permanently deleted. Uninstalling the App alone does
+<strong>not</strong> remove server-side data. If you are listed in the
+<strong>Hall of Fame</strong> (all-time best single records per mode) or
+the <strong>Season Winners Archive</strong> (monthly #1 snapshots), that
+row's nickname is anonymized to <code>Player-Deleted</code>; the score,
+achievement time, and UID are retained for archive integrity and for our
+commitment that <em>awarded season badges are not retroactively
+revoked</em> (GDPR Article 17(3)(d) "public interest / historical
+archiving" exception). These records are public by design of the Hall of
+Fame. The in-app menu is the trusted identity-verified path — please use
+it whenever possible. The operator email is reserved for exceptional
+cases (e.g. device loss preventing access to the same anonymous UID) and
+requires additional identity verification before the 14-business-day SLA
+applies.</p></li>
+<li><p><strong>Appeal of automated anti-cheating decisions</strong>:
+scheduled batches (<code>anomalyDetection</code>) automatically flag
+anomalous records. If you believe your account has been wrongly banned,
+email the operator with your UID; a manual review will be performed and
+a result returned within 14 business days (GDPR Article 22, right not to
+be subject to solely automated decision-making).</p></li>
+<li><p><strong>Unlink social account</strong>: use <strong>Settings →
+"Google Link" or "Apple Link" → "Connected" → "Unlink"</strong> any
+time. If you also run "Delete My Data" afterwards, the linked email/name
+stored in Firebase Authentication is removed at the same time.</p></li>
+<li><p><strong>iOS ATT withdrawal</strong>: iOS Settings → Privacy &amp;
+Security → Tracking → "1 to 50" toggle.</p></li>
+<li><p><strong>GDPR / CCPA</strong>: for residents of EEA / UK /
+Switzerland / California, the UMP consent form is shown once on first
+launch. To withdraw or change consent, please uninstall and reinstall
+the App, or contact the operator — we will process such requests within
+14 business days.</p></li>
+<li><p><strong>Advertising identifier reset</strong>: AAID / IDFA can be
+reset at any time via the device settings.</p></li>
+</ul>
+<h2 id="9-retention">9. Retention</h2>
+<ul>
+<li><strong>Local data</strong>: deleted immediately on uninstall.</li>
+<li><strong>Firebase Auth UID and <code>users/{UID}</code>
+document</strong>: retained until the user invokes the §8 "Delete My
+Data" option. Removed immediately (typically within seconds) on in-app
+deletion, or within 14 business days for operator-handled requests.</li>
+<li><strong><code>season_scores/{seasonId}/{mode}/{uid}</code></strong>:
+retained during each season. On "Delete My Data", your current- and
+previous-season rows are deleted immediately.</li>
+<li><strong><code>submissions_log</code> (raw submission
+records)</strong>: auto-expires <strong>7 days after submission</strong>
+via Firestore TTL. The in-app "Delete My Data" menu also bulk-deletes
+the user's own entries (up to 5,000 per invocation; any overflow is
+removed on the next invocation or by the 7-day TTL).</li>
+<li><strong><code>rate_limits/{uid}</code></strong>: effectively
+1-minute sliding window, deleted on "Delete My Data".</li>
+<li><strong><code>season_winners/{mode}/entries/{seasonId}</code> /
+<code>hall_of_fame/{mode}</code></strong>: <strong>retained
+permanently</strong> for archive integrity. On "Delete My Data", your
+nickname is anonymized to <code>Player-Deleted</code>; score, UID, and
+timestamps remain (GDPR Article 17(3)(d) exception).</li>
+<li><strong><code>purchase_verifications</code> (IAP verification audit
+log)</strong>: retained for purchase dispute / refund / accounting
+response. A periodic cleanup batch is planned; until it ships, the
+intended upper bound is <strong>1 year</strong>. On "Delete My Data",
+your UID entries are deleted immediately regardless of the batch
+schedule.</li>
+<li><strong><code>admin_notes/{uid}</code> (ban reasons)</strong>:
+retained while the account is banned. On account deletion via "Delete My
+Data", removed together.</li>
+<li><strong><code>moderation_log</code> (operator manual
+actions)</strong>: immutable audit trail; not affected by "Delete My
+Data". A periodic purge batch is planned; intended upper bound is
+<strong>2 years</strong>.</li>
+<li><strong>GCP Cloud Logging operational logs</strong>: 30-day default
+Google bucket rotation. No plaintext UIDs recorded.</li>
+<li><strong>Google AdMob data</strong>: follows Google's policies.</li>
+</ul>
+<h2 id="10-changes-to-this-policy">10. Changes to This Policy</h2>
+<p>This policy may be updated to reflect feature or legal changes.
+Material updates will be announced in-app or on the store listing. The
+effective date at the top is always current.</p>
+<footer>
+  1TO50 · 자동 생성됨 (메인 repo docs/privacy.md 가 권위 원본).
+</footer>
+</body>
+</html>
